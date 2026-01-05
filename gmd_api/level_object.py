@@ -58,3 +58,42 @@ class LevelObject:
 
     def to_string(self) -> str:
         return ",".join([f"{k},{v}" for k, v in sorted(self.properties.items())]) + ";"
+    
+    def z_order(self, order: int) -> Self:
+        return self.set(25, order)
+    
+    def z_layer(self, layer: str) -> Self:
+        """
+        Set the z-layer for the object.
+        
+        Args:
+            layer: The z-layer. Valid values are the geometry dash editor layers:
+                - B5, B4, B3, B2, B1 and T1, T2, T3, T4
+        """
+        final = 0
+        match layer:         # average robtop moment lmao
+            case "B5":
+                final = -5
+            case "B4":
+                final = -3
+            case "B3":
+                final = -1
+            case "B2":
+                final = 1
+            case "B1":
+                final = 3
+            case "T1":
+                final = 5
+            case "T2":
+                final = 7
+            case "T3":
+                final = 9
+            case "T4":
+                final = 11
+            case _:
+                raise ValueError(f"Invalid z-layer: {layer}. Valid values are: B5, B4, B3, B2, B1, T1, T2, T3, T4")
+
+        return self.set(24, final)
+    
+    def editor_layer(self, layer: int) -> Self:
+        return self.set(20, layer)
